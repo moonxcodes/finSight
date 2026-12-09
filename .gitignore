@@ -221,3 +221,10 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+
+# Annual report PDFs (download them yourself, see README)
+backend/data/reports/*.pdf
+
+# Chroma database files
+backend/chroma_db/
