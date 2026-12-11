@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pymupdf
 
-REPORTS_DIR = Path(__file__).resolve().parent.parent / "data" / "reports"
+from app.config import REPORTS_DIR, CHUNK_SIZE, CHUNK_OVERLAP
 MIN_CHARS = 200  # pages with less text than this are covers, photos or blank
 
 def clean_text(text: str) -> str:
@@ -14,6 +14,48 @@ def clean_text(text: str) -> str:
     text = re.sub(r"[ \t]+", " ", text)        # many spaces or tabs -> one space
     text = re.sub(r"\n\s*\n+", "\n\n", text)   # many blank lines -> one blank line
     return text.strip()                        # remove spaces at the start and end
+
+def chunk_text(text: str, size: int = CHUNK_SIZE, overlap: int = CHUNK_OVERLAP) -> list[str]:
+    """Split text into overlapping chunks, cutting at line breaks or spaces when possible."""
+    chunks = []
+    start = 0
+    while start < len(text):
+        end = min(start + size, len(text))
+        if end < len(text):
+            # Prefer to cut at a line break, else at a space, in the second half of the window
+            cut = text.rfind("\n", start + size // 2, end)
+            if cut == -1:
+                cut = text.rfind(" ", start + size // 2, end)
+            if cut != -1:
+                end = cut
+        chunk = text[start:end].strip()
+        if chunk:
+            chunks.append(chunk)
+        if end >= len(text):
+            break
+        start = end - overlap  # step back so neighbouring chunks share some text
+    return chunks
+
+
+def chunk_pages(pages: list[dict]) -> list[dict]:
+    """Turn pages into chunks with an ID and metadata, ready for the vector store."""
+    chunks = []
+    for p in pages:
+        company, year = p["doc_id"].split("_")  # "infosys_fy25" -> "infosys", "fy25"
+        header = f"{company.title()} annual report {year.upper()}, page {p['page']}\n"
+        for i, piece in enumerate(chunk_text(p["text"])):
+            chunks.append({
+                "id": f"{p['doc_id']}-p{p['page']}-c{i}",
+                "text": header + piece,
+                "metadata": {
+                    "doc_id": p["doc_id"],
+                    "company": company,
+                    "year": year,
+                    "page": p["page"],
+                    "chunk_index": i,
+                },
+            })
+    return chunks
 
 def load_pdf(path: Path) -> list[dict]:
     """Return one dict per page that has real text: doc_id, page, text."""
