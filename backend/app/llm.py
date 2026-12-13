@@ -25,12 +25,11 @@ def embed_texts(texts: list[str], task_type: str) -> list[list[float]]:
             vectors = np.array([e.values for e in result.embeddings])
             vectors = vectors / np.linalg.norm(vectors, axis=1, keepdims=True)
             return vectors.tolist()
-        except errors.APIError as e:
-            if e.code == 429:
-                wait = 60  # per-minute quota: wait for the next minute
-            else:
-                wait = 2 ** attempt * 5  # other errors: 5s, 10s, 20s...
-            print(f"  Gemini error ({e.code}). Waiting {wait}s and retrying...")
+        except Exception as e:
+            code = getattr(e, "code", None) or getattr(e, "status_code", None)
+            wait = 60 if code == 429 else 2 ** attempt * 10  # 10s, 20s, 40s...
+            print(f"  Gemini error ({type(e).__name__}, {code}): {str(e)[:200]}")
+            print(f"  Waiting {wait}s and retrying...")
             time.sleep(wait)
     raise RuntimeError("Embedding failed after 6 attempts")
 
@@ -44,6 +43,7 @@ Rules:
 3. Keep units exactly as written (for example "₹ crore").
 4. If the excerpts do not contain the answer, reply with exactly: {not_found}
 5. Be concise: 1-4 sentences.
+6. Annual reports contain both standalone and consolidated statements. Unless the question says "standalone", use the consolidated figures and say "consolidated" in your answer.
 
 Excerpts:
 {excerpts}

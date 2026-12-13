@@ -1,11 +1,8 @@
 """FinSight API."""
-import re
-
 from fastapi import FastAPI, HTTPException
 
 from app.config import REPORTS_DIR
-from app.llm import NOT_FOUND, generate_answer
-from app.retriever import retrieve
+from app.rag import answer_question
 from app.schemas import AskRequest, AskResponse, Citation, DocumentInfo
 from app.store import get_collection
 
@@ -39,17 +36,7 @@ def ask(req: AskRequest):
         if unknown:
             raise HTTPException(status_code=404, detail=f"Unknown report(s): {unknown}")
 
-    # 2. Retrieve, 3. generate
-    chunks = retrieve(req.question, req.doc_ids)
-    answer = generate_answer(req.question, chunks)
-
-    # 4. Keep only the excerpts the answer actually cited, e.g. [2] -> chunks[1]
-    if answer == NOT_FOUND:
-        return AskResponse(answer=answer, citations=[])
-    cited = sorted({int(n) for n in re.findall(r"\[(\d+)\]", answer)})
-    citations = [
-        Citation(doc_id=chunks[n - 1]["doc_id"], page=chunks[n - 1]["page"],
-                 snippet=chunks[n - 1]["text"][:300])
-        for n in cited if 1 <= n <= len(chunks)
-    ]
-    return AskResponse(answer=answer, citations=citations)
+    # 2. Retrieve, generate and build citations (all in app/rag.py)
+    result = answer_question(req.question, req.doc_ids)
+    return AskResponse(answer=result["answer"],
+                       citations=[Citation(**c) for c in result["citations"]])
