@@ -19,5 +19,5 @@ CHUNK_SIZE = 1200        # max characters per chunk
 CHUNK_OVERLAP = 150      # characters repeated between neighbouring chunks
 
 # Answer generation
-LLM_MODEL = "gemini-3.8-flash"  # same model as your Day 1 test
+LLM_MODEL = "gemini-3.5-flash-lite"  # faster and less crowded; plenty for 5 short excerpts
 TOP_K = 5                       # how many chunks to give the LLM per question
