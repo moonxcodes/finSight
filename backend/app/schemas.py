@@ -17,6 +17,7 @@ class Citation(BaseModel):
 class AskResponse(BaseModel):
     answer: str
     citations: list[Citation]
+    tools_used: list[str] = []
 
 
 class DocumentInfo(BaseModel):

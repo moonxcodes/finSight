@@ -1,7 +1,7 @@
 """Unit tests for app/ratios.py, using real figures from Infosys's FY25 annual report."""
 import pytest
 
-from app.ratios import (debt_to_equity, growth_pct, net_margin_pct, parse_amount,
+from app.ratios import (debt_to_equity, difference, growth_pct, net_margin_pct, parse_amount,
                         return_on_equity_pct)
 
 
@@ -40,6 +40,10 @@ def test_revenue_growth_fy24_to_fy25():
 
 def test_net_margin_fy25():
     assert net_margin_pct(26750, 162990) == 16.41       # eval Q15
+
+
+def test_lease_liabilities_difference():
+    assert difference(8227, 8359) == -132                # eval Q14, consolidated
 
 
 def test_growth_from_a_loss():

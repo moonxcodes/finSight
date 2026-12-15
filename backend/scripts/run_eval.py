@@ -9,7 +9,7 @@ import time
 from datetime import datetime
 
 from app.config import BACKEND_DIR
-from app.rag import answer_question
+from app.rag import answer
 
 EVAL_DIR = BACKEND_DIR / "eval"
 
@@ -31,7 +31,7 @@ def main():
     for q in questions:
         start = time.perf_counter()
         try:
-            r = answer_question(q["question"], q["doc_ids"])
+            r = answer(q["question"], q["doc_ids"])
         except Exception as e:
             print(f"{q['id']:>2} ERROR  {type(e).__name__}: {str(e)[:120]}")
             r = {"answer": f"ERROR: {e}", "citations": [], "retrieved_pages": []}
@@ -47,10 +47,12 @@ def main():
             retrieval_ok = bool(set(r["retrieved_pages"]) & set(q["pages"]))
 
         results.append({**q, "answer": r["answer"], "cited_pages": [c["page"] for c in r["citations"]],
-                        "retrieved_pages": r["retrieved_pages"], "correct": correct,
-                        "citation_ok": citation_ok, "retrieval_ok": retrieval_ok, "seconds": seconds})
+                        "retrieved_pages": r["retrieved_pages"], "tools_used": r.get("tools_used", []),
+                        "correct": correct, "citation_ok": citation_ok,
+                        "retrieval_ok": retrieval_ok, "seconds": seconds})
 
-        print(f"{q['id']:>2} {'PASS' if correct else 'FAIL'}  {seconds:>5}s  {q['question'][:60]}")
+        print(f"{q['id']:>2} {'PASS' if correct else 'FAIL'}  {seconds:>5}s  {q['question'][:50]}  "
+              f"tools={r.get('tools_used', [])}")
         if not correct:
             print(f"        answer: {r['answer'][:160]}")
             print(f"        retrieved pages: {r['retrieved_pages']}")

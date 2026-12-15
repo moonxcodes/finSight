@@ -2,7 +2,7 @@
 from fastapi import FastAPI, HTTPException
 
 from app.config import REPORTS_DIR
-from app.rag import answer_question
+from app.rag import answer
 from app.schemas import AskRequest, AskResponse, Citation, DocumentInfo
 from app.store import get_collection
 
@@ -37,6 +37,7 @@ def ask(req: AskRequest):
             raise HTTPException(status_code=404, detail=f"Unknown report(s): {unknown}")
 
     # 2. Retrieve, generate and build citations (all in app/rag.py)
-    result = answer_question(req.question, req.doc_ids)
+    result = answer(req.question, req.doc_ids)
     return AskResponse(answer=result["answer"],
-                       citations=[Citation(**c) for c in result["citations"]])
+                       citations=[Citation(**c) for c in result["citations"]],
+                       tools_used=result.get("tools_used", []))

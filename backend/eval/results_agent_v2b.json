@@ -1,0 +1,681 @@
+{
+  "summary": {
+    "label": "agent_v2b",
+    "date": "2026-12-15T12:08",
+    "answer_accuracy_%": 100.0,
+    "citation_accuracy_%": 87.5,
+    "retrieval_hit_rate_%": 87.5,
+    "refusal_accuracy_%": 100.0,
+    "avg_seconds": 6.9
+  },
+  "results": [
+    {
+      "id": 1,
+      "type": "fact",
+      "question": "What was Infosys's consolidated profit for the year in FY25?",
+      "doc_ids": [
+        "infosys_fy25"
+      ],
+      "expected": [
+        "26,750"
+      ],
+      "pages": [
+        276
+      ],
+      "answer": "Infosys's consolidated profit for the year (profit for the year) ended March 31, 2025 (FY25) was ₹26,750 crore [S1].",
+      "cited_pages": [
+        276
+      ],
+      "retrieved_pages": [
+        276,
+        15,
+        30,
+        346,
+        31
+      ],
+      "tools_used": [
+        "search_reports"
+      ],
+      "correct": true,
+      "citation_ok": true,
+      "retrieval_ok": true,
+      "seconds": 9.0
+    },
+    {
+      "id": 2,
+      "type": "fact",
+      "question": "What was Infosys's consolidated profit for the year in FY24?",
+      "doc_ids": [
+        "infosys_fy25"
+      ],
+      "expected": [
+        "26,248"
+      ],
+      "pages": [
+        276
+      ],
+      "answer": "Infosys's consolidated profit for the year (profit for the year ended March 31, 2024) was ₹26,248 crore [S2].",
+      "cited_pages": [
+        276
+      ],
+      "retrieved_pages": [
+        346,
+        276,
+        263,
+        30,
+        15,
+        276,
+        346,
+        196,
+        263,
+        30,
+        276,
+        346,
+        196,
+        263,
+        30
+      ],
+      "tools_used": [
+        "search_reports",
+        "search_reports",
+        "search_reports"
+      ],
+      "correct": true,
+      "citation_ok": true,
+      "retrieval_ok": true,
+      "seconds": 11.4
+    },
+    {
+      "id": 3,
+      "type": "fact",
+      "question": "What was Infosys's consolidated revenue from operations in FY25?",
+      "doc_ids": [
+        "infosys_fy25"
+      ],
+      "expected": [
+        "162,990"
+      ],
+      "pages": [
+        276
+      ],
+      "answer": "Infosys's consolidated revenue from operations for FY25 was ₹1,62,990 crore [S4][S5].",
+      "cited_pages": [
+        276,
+        30
+      ],
+      "retrieved_pages": [
+        75,
+        15,
+        73,
+        276,
+        30
+      ],
+      "tools_used": [
+        "search_reports"
+      ],
+      "correct": true,
+      "citation_ok": true,
+      "retrieval_ok": true,
+      "seconds": 4.9
+    },
+    {
+      "id": 4,
+      "type": "fact",
+      "question": "What was Infosys's consolidated total income in FY25?",
+      "doc_ids": [
+        "infosys_fy25"
+      ],
+      "expected": [
+        "166,590"
+      ],
+      "pages": [
+        276
+      ],
+      "answer": "Infosys's consolidated total income for FY25 was ₹166,590 crore [S1][S4].",
+      "cited_pages": [
+        276,
+        30
+      ],
+      "retrieved_pages": [
+        276,
+        75,
+        243,
+        30,
+        15
+      ],
+      "tools_used": [
+        "search_reports"
+      ],
+      "correct": true,
+      "citation_ok": true,
+      "retrieval_ok": true,
+      "seconds": 3.9
+    },
+    {
+      "id": 5,
+      "type": "calculation",
+      "question": "What was Infosys's total consolidated tax expense in FY25?",
+      "doc_ids": [
+        "infosys_fy25"
+      ],
+      "expected": [
+        "10,858"
+      ],
+      "pages": [
+        276
+      ],
+      "answer": "For FY25, Infosys's total consolidated income tax expense was ₹10,858 crore, consisting of current taxes of ₹12,130 crore and deferred taxes of ₹(1,272) crore [S1].",
+      "cited_pages": [
+        317
+      ],
+      "retrieved_pages": [
+        317,
+        238,
+        318,
+        239,
+        237
+      ],
+      "tools_used": [
+        "search_reports"
+      ],
+      "correct": true,
+      "citation_ok": false,
+      "retrieval_ok": false,
+      "seconds": 6.2
+    },
+    {
+      "id": 6,
+      "type": "fact",
+      "question": "What was Infosys's consolidated basic earnings per share in FY25?",
+      "doc_ids": [
+        "infosys_fy25"
+      ],
+      "expected": [
+        "64.50",
+        "64.5"
+      ],
+      "pages": [
+        276
+      ],
+      "answer": "Infosys's consolidated basic earnings per share for FY25 was ₹64.50 [S3][S4].",
+      "cited_pages": [
+        15,
+        277
+      ],
+      "retrieved_pages": [
+        332,
+        249,
+        15,
+        277,
+        331
+      ],
+      "tools_used": [
+        "search_reports"
+      ],
+      "correct": true,
+      "citation_ok": false,
+      "retrieval_ok": false,
+      "seconds": 6.4
+    },
+    {
+      "id": 7,
+      "type": "fact",
+      "question": "What were Infosys's consolidated total assets as at March 31, 2025?",
+      "doc_ids": [
+        "infosys_fy25"
+      ],
+      "expected": [
+        "1,48,903"
+      ],
+      "pages": [
+        274
+      ],
+      "answer": "Infosys's consolidated total assets as at March 31, 2025, were ₹1,48,903 crore [S1][S3].",
+      "cited_pages": [
+        274,
+        31
+      ],
+      "retrieved_pages": [
+        274,
+        194,
+        31,
+        289,
+        34
+      ],
+      "tools_used": [
+        "search_reports"
+      ],
+      "correct": true,
+      "citation_ok": true,
+      "retrieval_ok": true,
+      "seconds": 11.5
+    },
+    {
+      "id": 8,
+      "type": "fact",
+      "question": "What was Infosys's consolidated total equity as at March 31, 2025?",
+      "doc_ids": [
+        "infosys_fy25"
+      ],
+      "expected": [
+        "96,203",
+        "95,818"
+      ],
+      "pages": [
+        275
+      ],
+      "answer": "As at March 31, 2025, Infosys's consolidated total equity was ₹96,203 crore [S1].",
+      "cited_pages": [
+        275
+      ],
+      "retrieved_pages": [
+        275,
+        280,
+        195,
+        200,
+        31
+      ],
+      "tools_used": [
+        "search_reports"
+      ],
+      "correct": true,
+      "citation_ok": true,
+      "retrieval_ok": true,
+      "seconds": 2.7
+    },
+    {
+      "id": 9,
+      "type": "fact",
+      "question": "What were Infosys's consolidated total lease liabilities as at March 31, 2025?",
+      "doc_ids": [
+        "infosys_fy25"
+      ],
+      "expected": [
+        "8,227"
+      ],
+      "pages": [
+        326,
+        275
+      ],
+      "answer": "As at March 31, 2025, Infosys's consolidated total lease liabilities were ₹8,227 crore, comprising current lease liabilities of ₹2,455 crore and non-current lease liabilities of ₹5,772 crore [S1].",
+      "cited_pages": [
+        326
+      ],
+      "retrieved_pages": [
+        326,
+        212,
+        325,
+        210,
+        324
+      ],
+      "tools_used": [
+        "search_reports"
+      ],
+      "correct": true,
+      "citation_ok": true,
+      "retrieval_ok": true,
+      "seconds": 6.8
+    },
+    {
+      "id": 10,
+      "type": "fact",
+      "question": "How much were Infosys's consolidated current lease liabilities as at March 31, 2025?",
+      "doc_ids": [
+        "infosys_fy25"
+      ],
+      "expected": [
+        "2,455"
+      ],
+      "pages": [
+        326,
+        275
+      ],
+      "answer": "As at March 31, 2025, Infosys's consolidated current lease liabilities were ₹ 2,455 crore [S1].",
+      "cited_pages": [
+        326
+      ],
+      "retrieved_pages": [
+        326,
+        212,
+        325,
+        324,
+        210
+      ],
+      "tools_used": [
+        "search_reports"
+      ],
+      "correct": true,
+      "citation_ok": true,
+      "retrieval_ok": true,
+      "seconds": 6.4
+    },
+    {
+      "id": 11,
+      "type": "fact",
+      "question": "What rental expense did Infosys record for short-term leases in FY25 on a consolidated basis?",
+      "doc_ids": [
+        "infosys_fy25"
+      ],
+      "expected": [
+        "85"
+      ],
+      "pages": [
+        326
+      ],
+      "answer": "On a consolidated basis, Infosys recorded a rental expense of ₹85 crore for short-term leases for the year ended March 31, 2025 [S1].",
+      "cited_pages": [
+        326
+      ],
+      "retrieved_pages": [
+        326,
+        212,
+        210,
+        324,
+        325
+      ],
+      "tools_used": [
+        "search_reports"
+      ],
+      "correct": true,
+      "citation_ok": true,
+      "retrieval_ok": true,
+      "seconds": 2.3
+    },
+    {
+      "id": 12,
+      "type": "fact",
+      "question": "How many total employees (permanent and other than permanent) did Infosys have at the end of FY25?",
+      "doc_ids": [
+        "infosys_fy25"
+      ],
+      "expected": [
+        "3,48,596"
+      ],
+      "pages": [
+        134
+      ],
+      "answer": "At the end of fiscal 2025, Infosys had a total of 3,48,596 employees, comprising 3,23,578 permanent employees and 25,018 other than permanent employees [S1].",
+      "cited_pages": [
+        134
+      ],
+      "retrieved_pages": [
+        134,
+        149,
+        156,
+        78,
+        150
+      ],
+      "tools_used": [
+        "search_reports"
+      ],
+      "correct": true,
+      "citation_ok": true,
+      "retrieval_ok": true,
+      "seconds": 3.8
+    },
+    {
+      "id": 13,
+      "type": "calculation",
+      "question": "By what percentage did Infosys's consolidated profit for the year grow from FY24 to FY25?",
+      "doc_ids": [
+        "infosys_fy25"
+      ],
+      "expected": [
+        "1.9"
+      ],
+      "pages": [
+        276
+      ],
+      "answer": "Based on Infosys's consolidated statement of profit and loss, the consolidated profit for the year (profit for the year) grew from ₹26,248 crore in FY24 to ₹26,750 crore in FY25, an increase of **1.91%** [S1]. \n\n*(Note: Based on consolidated net profit attributable to owners of the company of ₹26,233 crore in FY24 and ₹26,713 crore in FY25, the growth is **1.83%**) [S2].*",
+      "cited_pages": [
+        276,
+        15
+      ],
+      "retrieved_pages": [
+        276,
+        15,
+        346,
+        31,
+        30,
+        15,
+        76,
+        276,
+        75,
+        23
+      ],
+      "tools_used": [
+        "search_reports",
+        "search_reports",
+        "calculate_ratio",
+        "calculate_ratio"
+      ],
+      "correct": true,
+      "citation_ok": true,
+      "retrieval_ok": true,
+      "seconds": 13.9
+    },
+    {
+      "id": 14,
+      "type": "calculation",
+      "question": "By how much did Infosys's consolidated total lease liabilities decrease from March 31, 2024 to March 31, 2025?",
+      "doc_ids": [
+        "infosys_fy25"
+      ],
+      "expected": [
+        "132"
+      ],
+      "pages": [
+        326,
+        275
+      ],
+      "answer": "Based on the consolidated financial statements in Infosys's annual report, the total consolidated lease liabilities decreased by **₹132 crore**, from ₹8,359 crore as of March 31, 2024 to ₹8,227 crore as of March 31, 2025 [S1].",
+      "cited_pages": [
+        326
+      ],
+      "retrieved_pages": [
+        326,
+        212,
+        325,
+        210,
+        324
+      ],
+      "tools_used": [
+        "search_reports",
+        "calculate_ratio"
+      ],
+      "correct": true,
+      "citation_ok": true,
+      "retrieval_ok": true,
+      "seconds": 11.6
+    },
+    {
+      "id": 15,
+      "type": "calculation",
+      "question": "What was Infosys's consolidated net profit margin in FY25?",
+      "doc_ids": [
+        "infosys_fy25"
+      ],
+      "expected": [
+        "16.4"
+      ],
+      "pages": [
+        276
+      ],
+      "answer": "In FY25, Infosys's consolidated revenue from operations was ₹162,990 crore and its consolidated profit for the year (net profit) was ₹26,750 crore [S2]. This gives a consolidated net profit margin of 16.41% [S2].",
+      "cited_pages": [
+        276
+      ],
+      "retrieved_pages": [
+        15,
+        276,
+        75,
+        345,
+        196
+      ],
+      "tools_used": [
+        "search_reports",
+        "calculate_ratio"
+      ],
+      "correct": true,
+      "citation_ok": true,
+      "retrieval_ok": true,
+      "seconds": 10.8
+    },
+    {
+      "id": 16,
+      "type": "calculation",
+      "question": "By what percentage did Infosys's consolidated revenue from operations grow from FY24 to FY25?",
+      "doc_ids": [
+        "infosys_fy25"
+      ],
+      "expected": [
+        "6.1",
+        "6.06"
+      ],
+      "pages": [
+        276
+      ],
+      "answer": "Infosys's consolidated revenue from operations grew by **6.1%** from FY24 to FY25 (increasing from ₹1,53,670 crore in FY24 to ₹1,62,990 crore in FY25) [S2][S4].",
+      "cited_pages": [
+        73,
+        276
+      ],
+      "retrieved_pages": [
+        75,
+        73,
+        15,
+        276,
+        242
+      ],
+      "tools_used": [
+        "search_reports"
+      ],
+      "correct": true,
+      "citation_ok": true,
+      "retrieval_ok": true,
+      "seconds": 5.0
+    },
+    {
+      "id": 17,
+      "type": "not_found",
+      "question": "What is Infosys's share price today?",
+      "doc_ids": [
+        "infosys_fy25"
+      ],
+      "expected": [],
+      "pages": [],
+      "answer": "I couldn't find this in the reports.",
+      "cited_pages": [],
+      "retrieved_pages": [
+        113,
+        310,
+        115,
+        332,
+        226
+      ],
+      "tools_used": [
+        "search_reports"
+      ],
+      "correct": true,
+      "citation_ok": null,
+      "retrieval_ok": null,
+      "seconds": 2.5
+    },
+    {
+      "id": 18,
+      "type": "not_found",
+      "question": "What was TCS's revenue in FY25?",
+      "doc_ids": [
+        "infosys_fy25"
+      ],
+      "expected": [],
+      "pages": [],
+      "answer": "I couldn't find this in the reports.",
+      "cited_pages": [],
+      "retrieved_pages": [
+        75,
+        15,
+        73,
+        321,
+        23,
+        75,
+        15,
+        73,
+        23,
+        321
+      ],
+      "tools_used": [
+        "search_reports",
+        "search_reports"
+      ],
+      "correct": true,
+      "citation_ok": null,
+      "retrieval_ok": null,
+      "seconds": 5.4
+    },
+    {
+      "id": 19,
+      "type": "not_found",
+      "question": "What was HDFC Bank's net interest income in FY25?",
+      "doc_ids": [
+        "infosys_fy25"
+      ],
+      "expected": [],
+      "pages": [],
+      "answer": "I couldn't find this in the reports.",
+      "cited_pages": [],
+      "retrieved_pages": [
+        243,
+        304,
+        323,
+        76,
+        74,
+        243,
+        304,
+        76,
+        305,
+        227
+      ],
+      "tools_used": [
+        "search_reports",
+        "search_reports"
+      ],
+      "correct": true,
+      "citation_ok": null,
+      "retrieval_ok": null,
+      "seconds": 8.1
+    },
+    {
+      "id": 20,
+      "type": "not_found",
+      "question": "What was Infosys's profit for the year in FY2010?",
+      "doc_ids": [
+        "infosys_fy25"
+      ],
+      "expected": [],
+      "pages": [],
+      "answer": "I couldn't find this in the reports.",
+      "cited_pages": [],
+      "retrieved_pages": [
+        30,
+        276,
+        346,
+        196,
+        345,
+        30,
+        276,
+        196,
+        346,
+        345
+      ],
+      "tools_used": [
+        "search_reports",
+        "search_reports"
+      ],
+      "correct": true,
+      "citation_ok": null,
+      "retrieval_ok": null,
+      "seconds": 5.2
+    }
+  ]
+}

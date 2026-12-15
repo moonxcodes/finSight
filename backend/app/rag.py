@@ -20,3 +20,11 @@ def answer_question(question: str, doc_ids: list[str] | None = None) -> dict:
         for n in cited if 1 <= n <= len(chunks)
     ]
     return {"answer": answer, "citations": citations, "retrieved_pages": retrieved_pages}
+
+def answer(question: str, doc_ids: list[str] | None = None) -> dict:
+    """Answer with the agent or the fixed pipeline, depending on USE_AGENT."""
+    from app.config import USE_AGENT
+    if USE_AGENT:
+        from app.agent import run_agent
+        return run_agent(question, doc_ids)
+    return answer_question(question, doc_ids)

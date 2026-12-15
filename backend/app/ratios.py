@@ -22,6 +22,9 @@ def _divide(numerator: float, denominator: float, name: str) -> float:
         raise ValueError(f"Cannot calculate {name}: the denominator is zero")
     return numerator / denominator
 
+def difference(current: float, previous: float) -> float:
+    """Absolute change from previous to current. 8,359 -> 8,227 is -132."""
+    return round(current - previous, 2)
 
 def growth_pct(current: float, previous: float) -> float:
     """Percentage change from previous to current. 26,248 -> 26,750 is 1.91%."""
