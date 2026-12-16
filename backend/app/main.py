@@ -1,7 +1,11 @@
 """FinSight API."""
+
+from fastapi.middleware.cors import CORSMiddleware
+
+from app.config import FRONTEND_ORIGINS, REPORTS_DIR
+
 from fastapi import FastAPI, HTTPException
 
-from app.config import REPORTS_DIR
 from app.rag import answer
 from app.schemas import AskRequest, AskResponse, Citation, DocumentInfo
 from app.store import get_collection
@@ -9,6 +13,12 @@ from app.store import get_collection
 app = FastAPI(title="FinSight API", version="0.1.0",
               description="Ask questions about company annual reports, with page citations.")
 
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=FRONTEND_ORIGINS,
+    allow_methods=["GET", "POST"],
+    allow_headers=["Content-Type"],
+)
 
 def known_doc_ids() -> list[str]:
     return sorted(p.stem for p in REPORTS_DIR.glob("*.pdf"))
