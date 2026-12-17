@@ -12,7 +12,7 @@ class Citation(BaseModel):
     doc_id: str
     page: int
     snippet: str
-
+    ref: int = 0  # the number in the answer's tag, e.g. 3 for [S3]
 
 class AskResponse(BaseModel):
     answer: str

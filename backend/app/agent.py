@@ -14,6 +14,8 @@ from app.config import LLM_MODEL
 from app.llm import NOT_FOUND
 from app.retriever import retrieve
 
+from app.snippets import make_snippet
+
 SYSTEM_PROMPT = f"""You are FinSight, an assistant that answers questions about company annual reports.
 
 You have two tools:
@@ -125,8 +127,7 @@ def run_agent(question: str, doc_ids: list[str] | None = None) -> dict:
     cited = sorted({int(n) for n in re.findall(r"\[S(\d+)\]", answer)})
     citations = [
         {"doc_id": sources[n - 1]["doc_id"], "page": sources[n - 1]["page"],
-         "snippet": sources[n - 1]["text"][:300]}
-        for n in cited if 1 <= n <= len(sources)
+         "snippet": make_snippet(sources[n - 1]["text"], answer), "ref": n}        for n in cited if 1 <= n <= len(sources)
     ]
     return {"answer": answer, "citations": citations, "retrieved_pages": retrieved_pages,
             "tools_used": tools_used}

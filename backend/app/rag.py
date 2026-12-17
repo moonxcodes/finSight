@@ -4,6 +4,8 @@ import re
 from app.llm import NOT_FOUND, generate_answer
 from app.retriever import retrieve
 
+from app.snippets import make_snippet
+
 
 def answer_question(question: str, doc_ids: list[str] | None = None) -> dict:
     chunks = retrieve(question, doc_ids)
@@ -16,8 +18,7 @@ def answer_question(question: str, doc_ids: list[str] | None = None) -> dict:
     cited = sorted({int(n) for n in re.findall(r"\[(\d+)\]", answer)})
     citations = [
         {"doc_id": chunks[n - 1]["doc_id"], "page": chunks[n - 1]["page"],
-         "snippet": chunks[n - 1]["text"][:300]}
-        for n in cited if 1 <= n <= len(chunks)
+         "snippet": make_snippet(chunks[n - 1]["text"], answer), "ref": n}        for n in cited if 1 <= n <= len(chunks)
     ]
     return {"answer": answer, "citations": citations, "retrieved_pages": retrieved_pages}
 
