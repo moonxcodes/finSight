@@ -1,11 +1,11 @@
 """FinSight API."""
-
-from fastapi.middleware.cors import CORSMiddleware
-
-from app.config import FRONTEND_ORIGINS, REPORTS_DIR
+from collections import Counter
+from functools import lru_cache
 
 from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 
+from app.config import FRONTEND_ORIGINS
 from app.rag import answer
 from app.schemas import AskRequest, AskResponse, Citation, DocumentInfo
 from app.store import get_collection
@@ -20,8 +20,11 @@ app.add_middleware(
     allow_headers=["Content-Type"],
 )
 
-def known_doc_ids() -> list[str]:
-    return sorted(p.stem for p in REPORTS_DIR.glob("*.pdf"))
+@lru_cache(maxsize=1)
+def doc_chunk_counts() -> dict[str, int]:
+    """How many chunks each report has in the vector store (read once, then cached)."""
+    metas = get_collection().get(include=["metadatas"])["metadatas"]
+    return dict(sorted(Counter(m["doc_id"] for m in metas).items()))
 
 
 @app.get("/health")
@@ -31,18 +34,14 @@ def health():
 
 @app.get("/documents", response_model=list[DocumentInfo])
 def list_documents():
-    col = get_collection()
-    return [
-        DocumentInfo(doc_id=d, chunks=len(col.get(where={"doc_id": d}, include=[])["ids"]))
-        for d in known_doc_ids()
-    ]
+    return [DocumentInfo(doc_id=d, chunks=n) for d, n in doc_chunk_counts().items()]
 
 
 @app.post("/ask", response_model=AskResponse)
 def ask(req: AskRequest):
     # 1. Reject reports we don't have (404, as in Backend Day 1)
     if req.doc_ids:
-        unknown = [d for d in req.doc_ids if d not in known_doc_ids()]
+        unknown = [d for d in req.doc_ids if d not in doc_chunk_counts()]
         if unknown:
             raise HTTPException(status_code=404, detail=f"Unknown report(s): {unknown}")
 
