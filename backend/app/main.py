@@ -2,6 +2,7 @@
 from collections import Counter
 from functools import lru_cache
 
+from fastapi.responses import RedirectResponse
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 
@@ -26,6 +27,10 @@ def doc_chunk_counts() -> dict[str, int]:
     metas = get_collection().get(include=["metadatas"])["metadatas"]
     return dict(sorted(Counter(m["doc_id"] for m in metas).items()))
 
+@app.get("/", include_in_schema=False)
+def root():
+    """Send visitors of the base URL to the interactive API docs."""
+    return RedirectResponse(url="/docs")
 
 @app.get("/health")
 def health():
