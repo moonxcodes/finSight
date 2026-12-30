@@ -1,4 +1,5 @@
 """All FinSight settings in one place."""
+import os
 from pathlib import Path
 
 from dotenv import load_dotenv
@@ -25,8 +26,10 @@ TOP_K = 5                       # how many chunks to give the LLM per question
 # Day 7: True = LangGraph agent with tools, False = fixed retrieve -> answer pipeline
 USE_AGENT = True
 
-# Frontend origins allowed to call the API (browsers enforce this via CORS)
+# Frontend origins allowed to call the API (browsers enforce this via CORS).
+# On Render, set FRONTEND_ORIGINS to your Vercel URL (comma-separated if several).
 FRONTEND_ORIGINS = [
-    "http://localhost:3000",
-    "http://127.0.0.1:3000",
+    origin.strip()
+    for origin in os.getenv("FRONTEND_ORIGINS", "http://localhost:3000,http://127.0.0.1:3000").split(",")
+    if origin.strip()
 ]
